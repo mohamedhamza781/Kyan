@@ -3,8 +3,14 @@ const { Pool } = require("pg");
 const DATABASE_URL =
   process.env.DATABASE_URL || "postgresql://postgres:1234@localhost:5432/kyan_lota";
 
+const isLocalDb = /@(localhost|127\.0\.0\.1)(:|\/|$)/i.test(DATABASE_URL);
+const useSsl =
+  process.env.PGSSLMODE === "require" ||
+  (!isLocalDb && (process.env.NODE_ENV === "production" || /render\.com/i.test(DATABASE_URL)));
+
 const pool = new Pool({
   connectionString: DATABASE_URL,
+  ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
   max: Number(process.env.PG_MAX_POOL_SIZE) || 25,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
@@ -287,7 +293,7 @@ async function connectDB() {
     await ensureKyanFeatureTables();
     console.log(`PostgreSQL connected: ${res.rows[0].db}`);
   } catch (err) {
-    console.error("PostgreSQL connection error:", err.message);
+    console.error("PostgreSQL connection error:", err.message || err.code || err);
     process.exit(1);
   }
 }
