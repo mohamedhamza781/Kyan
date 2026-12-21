@@ -2,7 +2,7 @@
  * Governance Core Engine Integration & Invariant Tests
  * Verifies Policy Engine, State Guardian Hash-Chaining, Story Lifecycle, and Multi-Stack detection.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 
@@ -382,7 +382,7 @@ Some descriptive text without any table.
           JSON.stringify({
             strictKeyEnforcement: true,
             allowedKeyFingerprints: ["4A8B9C0D1E2F3A4B5C6D7E8F9A0B1C2D3E4F5A6B"],
-            allowedSigners: ["Muath R Abu Ouda <muathrabuouda@hotmail.com>"],
+            allowedSigners: ["Mohamed Hamza"],
           }),
           "utf8",
         );
@@ -397,7 +397,7 @@ Some descriptive text without any table.
 
         // 2. Attack Simulation: An agent alters criteria and attempts to self-approve with forged name/email
         // Since tempDir has no signed Git commit (%G? is not 'G' or not a git repo), it MUST be rejected
-        const attackResult = approveSpec("Muath R Abu Ouda", {}, tempDir);
+        const attackResult = approveSpec("Mohamed Hamza", {}, tempDir);
         assert.equal(attackResult, false, "Approval must fail when cryptographic key signature is missing");
 
         // 3. Ensure no state file was generated or modified
@@ -601,8 +601,8 @@ Some descriptive text without any table.
         writeFileSync(
           join(govDir, "authorized-approvers.json"),
           JSON.stringify({
-            allowedGitHubActors: ["muathrabuouda"],
-            allowedSigners: ["Muath R Abu Ouda <muathrabuouda@hotmail.com>"],
+            allowedGitHubActors: ["mohamedhamza781"],
+            allowedSigners: ["Mohamed Hamza"],
           }),
           "utf8",
         );
@@ -613,8 +613,8 @@ Some descriptive text without any table.
 
         // Authorized actor is accepted in non-strict mode
         const authorizedResult = approveSpec(
-          "Muath R Abu Ouda <muathrabuouda@hotmail.com>",
-          { actor: "muathrabuouda" },
+          "Mohamed Hamza",
+          { actor: "mohamedhamza781" },
           tempDir,
         );
         assert.equal(authorizedResult, true, "Authorized GitHub actor must be accepted");
@@ -748,11 +748,11 @@ Some descriptive text without any table.
         );
 
         // Attempt injection payloads
-        assert.equal(approveSpec('Muath"; rm -rf / #', {}, tempDir), false);
-        assert.equal(approveSpec("Muath && whoami", {}, tempDir), false);
-        assert.equal(approveSpec("Muath | cat /etc/passwd", {}, tempDir), false);
-        assert.equal(approveSpec("Muath$(id)", {}, tempDir), false);
-        assert.equal(approveSpec("Muath`id`", {}, tempDir), false);
+        assert.equal(approveSpec('Mohamed Hamza"; rm -rf / #', {}, tempDir), false);
+        assert.equal(approveSpec("Mohamed Hamza && whoami", {}, tempDir), false);
+        assert.equal(approveSpec("Mohamed Hamza | cat /etc/passwd", {}, tempDir), false);
+        assert.equal(approveSpec("Mohamed Hamza$(id)", {}, tempDir), false);
+        assert.equal(approveSpec("Mohamed Hamza`id`", {}, tempDir), false);
       } finally {
         rmSync(tempDir, { recursive: true, force: true });
       }
@@ -1078,7 +1078,7 @@ test("verifies criteria 1.1 and 1.2", () => {});
 
         // Rebaseline spec
         const res = rebaselineSpec(
-          "Muath R Abu Ouda <muathrabuouda@hotmail.com>",
+          "Mohamed Hamza",
           "Migration baseline for tests",
           {},
           tempDir,

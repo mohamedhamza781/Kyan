@@ -4,7 +4,7 @@
  * Converts static hardcoded CLI logic into policy-driven invariant evaluation.
  * Supports dynamic profiles (strict, standard, lenient, or custom) and schema validation.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 

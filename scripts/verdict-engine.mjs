@@ -3,7 +3,7 @@
  * Generates cryptographic proof artifacts (verdict.json and report.md)
  * documenting gate verification outcomes, committer attestation, and compliance verdicts.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 

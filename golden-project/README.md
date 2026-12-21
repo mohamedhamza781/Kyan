@@ -1,8 +1,8 @@
 # Golden Project
 
 > **The Living Reference Architecture Implementation**  
-> _Part of the AI Governance Platform (`@muathrabuouda/ai-governance`)._  
-> _Architected by Muath R Abu Ouda._
+> _Part of the AI Governance Platform (`kyan-platform`)._  
+> _Architected by Mohamed Hamza._
 
 ---
 
@@ -69,4 +69,4 @@ node scripts/story.mjs 2
 
 ## License
 
-MIT License. Authored by Muath R Abu Ouda.
+MIT License. Authored by Mohamed Hamza.

@@ -5,7 +5,7 @@
  * The AI-Native Software Engineering & Verification Platform
  * "No code without proof"
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 

@@ -4,7 +4,7 @@
  * Performs pre-flight availability checks for runners (pest, phpunit, pint, phpstan, npm, pytest, mypy, gradle)
  * and executes formatting, static analysis, and test suites across hybrid projects.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 

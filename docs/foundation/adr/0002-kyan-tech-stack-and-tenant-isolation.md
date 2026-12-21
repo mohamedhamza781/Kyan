@@ -1,6 +1,6 @@
 # ADR-0002: Kyan Tech Stack and Tenant Isolation
 
-Status: Accepted · 2026-11-28 · Owner: Muath R Abu Ouda
+Status: Accepted · 2026-11-28 · Owner: Mohamed Hamza
 
 ## Context
 

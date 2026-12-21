@@ -5,12 +5,12 @@ An agent never adds a row: it proposes one in the pull request, and a person app
 
 | Package           | Version | License    | Why we need it                        | Approved by       |
 | ----------------- | ------- | ---------- | ------------------------------------- | ----------------- |
-| @types/node       | 22.10.2 | MIT        | Node types for TypeScript             | Muath, 2026-11-02 |
-| eslint            | 9.17.0  | MIT        | Lint gate                             | Muath, 2026-11-02 |
-| prettier          | 3.4.2   | MIT        | Format gate                           | Muath, 2026-11-02 |
-| tsx               | 4.19.2  | MIT        | Runs TypeScript tests without a build | Muath, 2026-11-02 |
-| typescript        | 5.7.2   | Apache-2.0 | Type checking                         | Muath, 2026-11-02 |
-| typescript-eslint | 8.18.1  | MIT        | TypeScript rules for eslint           | Muath, 2026-11-02 |
+| @types/node       | 22.10.2 | MIT        | Node types for TypeScript             | Mohamed Hamza, 2026-11-02 |
+| eslint            | 9.17.0  | MIT        | Lint gate                             | Mohamed Hamza, 2026-11-02 |
+| prettier          | 3.4.2   | MIT        | Format gate                           | Mohamed Hamza, 2026-11-02 |
+| tsx               | 4.19.2  | MIT        | Runs TypeScript tests without a build | Mohamed Hamza, 2026-11-02 |
+| typescript        | 5.7.2   | Apache-2.0 | Type checking                         | Mohamed Hamza, 2026-11-02 |
+| typescript-eslint | 8.18.1  | MIT        | TypeScript rules for eslint           | Mohamed Hamza, 2026-11-02 |
 
 ## Before you approve a new row
 

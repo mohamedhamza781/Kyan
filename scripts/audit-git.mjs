@@ -2,7 +2,7 @@
  * Governance Git Governance & Conventional Commit Auditor
  * Validates commit messages and git repository hygiene against strict engineering standards.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 

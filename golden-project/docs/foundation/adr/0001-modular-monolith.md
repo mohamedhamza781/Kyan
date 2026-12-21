@@ -1,6 +1,6 @@
 # ADR-0001: Start as a modular monolith
 
-Status: Accepted · 2026-11-09 · Owner: Muath
+Status: Accepted · 2026-11-09 · Owner: Mohamed Hamza
 
 ## Context
 

@@ -3,7 +3,7 @@
  * Enforces permission boundaries, protected paths, and immutable test constraints
  * on autonomous AI agents collaborating within the codebase.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 

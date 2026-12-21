@@ -1,5 +1,5 @@
 {
-  "name": "@muathrabuouda/golden-project",
+  "name": "@mohamedhamza781/golden-project",
   "version": "1.00.00",
   "description": "Living Reference Implementation demonstrating all 13 AI Software Engineering Phases",
   "type": "module",
@@ -10,7 +10,7 @@
     "bench": "tsx scripts/bench.mjs",
     "story": "node scripts/story.mjs"
   },
-  "author": "Muath R Abu Ouda <muathrabuouda@hotmail.com>",
+  "author": "Mohamed Hamza",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "22.10.2",

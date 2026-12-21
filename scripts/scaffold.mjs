@@ -2,7 +2,7 @@
  * Governance Scaffolding & Template Engine
  * Generates and populates standardized 3-pillar architectural documentation, ADRs, and agent rules for AI agents and developers.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 
@@ -492,7 +492,7 @@ echo "[INFO] Running Governance Pre-Commit Verification on project..."
 if command -v governance >/dev/null 2>&1; then
   governance check || exit 1
 elif command -v npx >/dev/null 2>&1; then
-  npx --no-install github:muathrabuouda/ai-governance check || exit 1
+  npx --no-install github:mohamedhamza781/Kyan check || exit 1
 fi
 # --- END GOVERNANCE PRE-COMMIT ---
 `;
@@ -662,7 +662,7 @@ jobs:
 ${stackSteps}
       - name: Run AI Governance Verification Gate
         run: |
-          npx github:muathrabuouda/ai-governance check
+          npx github:mohamedhamza781/Kyan check
 `;
 
   writeFileSync(workflowPath, workflowContent, "utf8");

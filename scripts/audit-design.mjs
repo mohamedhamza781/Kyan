@@ -2,7 +2,7 @@
  * Governance Design System & UI Token Auditor
  * Enforces official color palette roles, typography standards, and accessibility guardrails.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 

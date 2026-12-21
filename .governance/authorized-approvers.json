@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "allowedSigners": ["Muath R Abu Ouda <muathrabuouda@hotmail.com>"],
+  "allowedSigners": ["Mohamed Hamza"],
   "allowedKeyFingerprints": ["173E65E275BE3CD344241ECC0F2E74E6E851065E"],
-  "allowedGitHubActors": ["muathrabuouda"]
+  "allowedGitHubActors": ["mohamedhamza781"]
 }

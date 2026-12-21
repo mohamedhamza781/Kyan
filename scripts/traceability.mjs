@@ -3,7 +3,7 @@
  * Maps user stories and acceptance criteria from 02-spec.md to implementation files,
  * unit/integration tests, and STRIDE threat models.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 

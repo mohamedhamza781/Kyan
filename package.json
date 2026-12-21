@@ -19,13 +19,13 @@
   "publishConfig": {
     "access": "public"
   },
-  "homepage": "https://github.com/muathrabuouda/ai-governance",
+  "homepage": "https://github.com/mohamedhamza781/Kyan",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/muathrabuouda/ai-governance.git"
+    "url": "git+https://github.com/mohamedhamza781/Kyan.git"
   },
   "bugs": {
-    "url": "https://github.com/muathrabuouda/ai-governance/issues"
+    "url": "https://github.com/mohamedhamza781/Kyan/issues"
   },
   "scripts": {
     "governance": "node ./bin/governance.mjs",
@@ -42,7 +42,7 @@
     "secrets": "node scripts/scan-secrets.mjs",
     "bench": "node golden-project/scripts/bench.mjs"
   },
-  "author": "Muath R Abu Ouda <muathrabuouda@hotmail.com>",
+  "author": "Mohamed Hamza",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "22.20.7",

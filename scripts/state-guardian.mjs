@@ -3,7 +3,7 @@
  * Maintains cryptographic hashes of acceptance criteria and enforces threat model gate transitions.
  * Prevents AI agents from silently weakening criteria or skipping security stages.
  *
- * @copyright 2026 Muath R Abu Ouda <muathrabuouda@hotmail.com>
+ * @copyright 2026 Mohamed Hamza
  * @license MIT
  */
 

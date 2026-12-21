@@ -1,7 +1,7 @@
 # AGENTS.md — Supreme Agent Behavioral Constitution & Engineering Platform
 
 > **"No code without proof"** — _AI-Native Software Engineering & Verification Platform_  
-> Authored by Muath R Abu Ouda <muathrabuouda@hotmail.com>.
+> Authored by Mohamed Hamza.
 
 Docs Index: [docs/index.md](docs/index.md) (open only what the task needs) · Repo Map: [docs/lifecycle/repo-map.md](docs/lifecycle/repo-map.md)  
 Golden Reference Application: [golden-project/](golden-project/README.md) (isolated domain implementation)
