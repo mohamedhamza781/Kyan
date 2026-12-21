@@ -26,18 +26,22 @@ services:
       - key: JWT_EXPIRES_IN
         value: 7d
       - key: CLIENT_ORIGIN
-        sync: false
+        value: https://kyan-ps.vercel.app
       - key: WHATSAPP_BOT_ENABLED
         value: "false"
-      - key: ANTHROPIC_API_KEY
-        sync: false
       - key: VAPID_PUBLIC_KEY
         sync: false
       - key: VAPID_PRIVATE_KEY
         sync: false
       - key: VAPID_SUBJECT
         sync: false
-      - key: CLOUDFLARE_ACCOUNT_ID
+      - key: CLOUDFLARE_R2_ACCOUNT_ID
         sync: false
-      - key: CLOUDFLARE_IMAGES_API_TOKEN
+      - key: CLOUDFLARE_R2_ACCESS_KEY_ID
+        sync: false
+      - key: CLOUDFLARE_R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: CLOUDFLARE_R2_BUCKET_NAME
+        sync: false
+      - key: CLOUDFLARE_R2_PUBLIC_URL
         sync: false
