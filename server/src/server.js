@@ -13,8 +13,29 @@ const { startSubscriptionScheduler } = require("./services/subscriptionBilling.s
 
 const PORT = process.env.PORT || 5000;
 
+async function ensureSeedSuperAdmin() {
+  const email = (process.env.SEED_ADMIN_EMAIL || "").trim().toLowerCase();
+  const password = process.env.SEED_ADMIN_PASSWORD || "";
+  if (!email || password.length < 6) return;
+  try {
+    const { User } = require("./models");
+    const existing = await User.findOne({ email });
+    if (existing) return;
+    await User.create({
+      name: "Super Admin",
+      email,
+      password,
+      role: "super_admin",
+    });
+    console.log(`Seeded initial super_admin: ${email}`);
+  } catch (err) {
+    console.error("Failed to seed initial super_admin:", err.message);
+  }
+}
+
 async function start() {
   await connectDB();
+  await ensureSeedSuperAdmin();
 
   // http.Server صريح (بدل app.listen() المباشر) - لازم نفس السيرفر الخام
   // عشان نقدر نعلّق عليه Socket.io (شات الويب) بالإضافة لـ Express العادي
