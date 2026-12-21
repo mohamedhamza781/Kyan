@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep .env.example)
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Runtime uploads & WhatsApp auth sessions
+server/uploads/
+uploads/
+.baileys_auth/
+**/.baileys_auth/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.local

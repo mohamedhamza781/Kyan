@@ -1,0 +1,160 @@
+const asyncHandler = require("../utils/asyncHandler");
+const ApiError = require("../utils/ApiError");
+const ApiResponse = require("../utils/ApiResponse");
+const { Establishment, PointsRule } = require("../models");
+const { isReservedSlug } = require("../utils/reservedSlugs");
+const cloudflareR2Service = require("../services/cloudflareR2.service");
+const { invalidateEstablishmentSlug } = require("../utils/establishmentLookup");
+
+// بيولّد slug من الاسم (عربي أو إنجليزي)، وبيضمن إنه فريد بإضافة رقم إذا لزم
+// - وكمان مش كلمة محجوزة (شوف reservedSlugs.js) لأنه صرنا نستخدم
+// kyan.app/:slug مباشرة كرابط عام للمنشأة، فأي تطابق مع مسار ثابت
+// بالفرونت اند (زي /login أو /admin) رح يكسر التنقل
+async function generateUniqueSlug(name) {
+  const base =
+    name
+      .trim()
+      .toLowerCase()
+      .replace(/[^\u0600-\u06FFa-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "") || "est";
+
+  let slug = base;
+  let counter = 1;
+  while ((await Establishment.exists({ slug })) || isReservedSlug(slug)) {
+    counter += 1;
+    slug = `${base}-${counter}`;
+  }
+  return slug;
+}
+
+// POST /api/establishments   (super_admin فقط)
+const createEstablishment = asyncHandler(async (req, res) => {
+  const { name, city, address, whatsappNumber, plan, logoUrl, sector, currencyCode } = req.body;
+  let { slug } = req.body;
+  if (!name) {
+    throw new ApiError(400, "اسم المنشأة مطلوب");
+  }
+
+  if (!slug) {
+    slug = await generateUniqueSlug(name);
+  } else if (isReservedSlug(slug)) {
+    throw new ApiError(400, `الـ slug "${slug}" محجوز ومش متاح، اختار غيره`);
+  }
+
+  const normalizedSector = sector || "Restaurants";
+  const healthDataIsolated = normalizedSector === "Clinics" || normalizedSector === "Pharmacies";
+
+  const establishment = await Establishment.create({
+    name,
+    slug,
+    city,
+    address,
+    whatsappNumber,
+    plan,
+    logoUrl,
+    sector: normalizedSector,
+    healthDataIsolated,
+    currencyCode: currencyCode || "ILS",
+  });
+
+  // كل منشأة جديدة بتاخد معادلة نقاط افتراضية، صاحب المطعم بيقدر يعدلها بعدين
+  await PointsRule.create({ establishmentId: establishment._id });
+
+  return ApiResponse(res, 201, establishment, "تم إنشاء المنشأة");
+});
+
+// GET /api/establishments   (super_admin فقط - قائمة كل المنشآت)
+const listEstablishments = asyncHandler(async (req, res) => {
+  const establishments = await Establishment.find().sort({ createdAt: -1 });
+  return ApiResponse(res, 200, establishments);
+});
+
+// GET /api/establishments/:id
+const getEstablishment = asyncHandler(async (req, res) => {
+  const establishment = await Establishment.findById(req.params.id);
+  if (!establishment) throw new ApiError(404, "المنشأة غير موجودة");
+  return ApiResponse(res, 200, establishment);
+});
+
+// PATCH /api/establishments/:id
+const updateEstablishment = asyncHandler(async (req, res) => {
+  const allowedFields = [
+    "name",
+    "logoUrl",
+    "sector",
+    "currencyCode",
+    "healthDataIsolated",
+    "menuPrimaryColor",
+    "aboutText",
+    "deliveryWhatsAppNumber",
+    "promoText",
+    "promoTextAudience",
+    "promoTextCustomerIds",
+    "adBannerUrl",
+    "footerConfig",
+    "city",
+    "address",
+    "whatsappNumber",
+    "menuDialogConfig",
+    "engagementPoints",
+    "botTimings",
+    "botMessages",
+    "supportSettings",
+    "notificationSettings",
+    "webChatFollowUpsPaused",
+    "subscriptionStatus",
+    "isActive",
+    "plan",
+  ];
+
+  const updates = {};
+  for (const field of allowedFields) {
+    if (req.body[field] !== undefined) updates[field] = req.body[field];
+  }
+
+  // Nested settings are saved from more than one screen. A partial object
+  // must keep the fields that screen did not send.
+  const nestedKeys = ["engagementPoints", "botTimings", "botMessages", "supportSettings", "notificationSettings"];
+  if (nestedKeys.some((key) => updates[key] && typeof updates[key] === "object")) {
+    const existing = await Establishment.findById(req.params.id).select(nestedKeys.join(" ")).lean();
+    for (const key of nestedKeys) {
+      if (updates[key] && typeof updates[key] === "object") {
+        updates[key] = { ...(existing?.[key] || {}), ...updates[key] };
+      }
+    }
+  }
+
+  // صاحب المطعم مش مسموحله يعدل subscriptionStatus/isActive تبعه (هاي للسوبر أدمن بس)
+  if (!req.isSuperAdmin) {
+    delete updates.subscriptionStatus;
+    delete updates.isActive;
+  }
+
+  // لو اللوغو اتغيّر، بنحتفظ بالرابط القديم عشان نحذفه من R2 بعد التحديث
+  // (لو كان أصلاً مخزّن هناك) - نفس مبدأ حذف صور المنتجات
+  let oldLogoUrl = null;
+  if (updates.logoUrl !== undefined) {
+    const existing = await Establishment.findById(req.params.id).select("logoUrl slug");
+    oldLogoUrl = existing?.logoUrl || null;
+  }
+
+  const establishment = await Establishment.findByIdAndUpdate(req.params.id, updates, {
+    new: true,
+    runValidators: true,
+  });
+  if (!establishment) throw new ApiError(404, "المنشأة غير موجودة");
+
+  if (oldLogoUrl && oldLogoUrl !== establishment.logoUrl) {
+    cloudflareR2Service.deleteImage(oldLogoUrl).catch(() => { });
+  }
+
+  // منسح الكاش الخاص بشات الويب لهاي المنشأة (اسم/لوغو/لون/حالة تفعيل...)
+  // عشان أي تعديل يظهر فوراً بدل ما يستنى انتهاء الـTTL
+  await invalidateEstablishmentSlug(establishment.slug);
+
+  return ApiResponse(res, 200, establishment, "تم تحديث المنشأة");
+});
+
+module.exports = { createEstablishment, listEstablishments, getEstablishment, updateEstablishment };

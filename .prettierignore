@@ -1,0 +1,5 @@
+# Legacy product code has its own toolchain and is outside the governance format gate.
+client/
+server/
+golden-project/
+node_modules/
